@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr"><head><title>Collection en premier</title></head><body>
+<div id="cfPanel" data-role="page" class="page type-interior pluginConfigurationPage">
+<style>
+#cfPanel .cfWrap{max-width:45em;margin:auto;padding:2em 1em 6em;line-height:1.55}
+#cfPanel h1{font-size:1.85em;line-height:1.2}
+#cfPanel section{padding:1.25em;border-radius:1em;border:1px solid #91a6b855;background:#91a6b80e;margin:1.5em 0}
+#cfPanel label{display:flex;align-items:center;gap:.75em;font-weight:600;cursor:pointer}
+#cfPanel input{width:1.4em;height:1.4em;accent-color:#18aa95}
+#cfPanel button{padding:.75em 1.25em;border:0;border-radius:.5em;background:#09695e;color:white;font:inherit;cursor:pointer}
+#cfPanel button:disabled{opacity:.5;cursor:default}
+#cfPanel #cfState{margin:.75em 0;color:inherit}
+#cfPanel .cfRow{display:flex;gap:.55em;flex-wrap:wrap}
+#cfPanel .cfRow span{border-radius:.5em;padding:.6em 1em;border:1px solid #5cbcb990}
+#cfPanel .cfRow span:last-child{border-color:#91a6b855}
+</style>
+<div class="cfWrap">
+<h1>Collection en premier</h1>
+<p>Sur chaque fiche de film, retrouvez les autres films de la collection en tête des suggestions, même ceux déjà vus.</p>
+<section>
+<label><input id="cfEnabled" type="checkbox" disabled> Donner la priorité à la collection pour tous les profils</label>
+<p id="cfState" role="status" aria-live="polite">Lecture du réglage…</p>
+<button type="button" id="cfSave" disabled>Enregistrer</button>
+</section>
+<h2>Exemple pour le deuxième film</h2>
+<div class="cfRow"><span>Film 1 · Déjà vu</span><span>Film 3</span><span>Film 4</span><span>Autres suggestions</span></div>
+<p>L’ordre reprend celui de la collection Jellyfin. Le film ouvert et les doublons sont écartés. Chaque profil ne voit que les films auxquels il a accès.</p>
+<p>Lorsqu’un film appartient à plusieurs collections, les collections identifiées par TMDb passent en premier. Les autres suivent par ordre alphabétique. Les places restantes sont complétées par Jellyfin.</p>
+</div>
+<script>
+(function(){
+ const page=document.querySelector('#cfPanel'), enabled=page.querySelector('#cfEnabled'),
+       save=page.querySelector('#cfSave'), state=page.querySelector('#cfState');
+ const id='59b26f27-3d3a-4137-a4f5-e7b9d93fe9bf';
+ let active;
+ function show(value){
+   enabled.checked=active=value;
+   state.textContent=value?'Priorité active':'Suggestions habituelles de Jellyfin';
+   save.disabled=true;enabled.disabled=false;
+ }
+ page.addEventListener('pageshow',async()=>{
+   try{show((await ApiClient.getPluginConfiguration(id)).Enabled);}
+   catch{state.textContent='Impossible de lire le réglage.';}
+ });
+ enabled.onchange=()=>{save.disabled=active===enabled.checked;};
+ save.onclick=async()=>{
+   save.disabled=enabled.disabled=true;
+   try{
+     const config=await ApiClient.getPluginConfiguration(id);
+     config.Enabled=enabled.checked;
+     await ApiClient.updatePluginConfiguration(id,config);
+     show((await ApiClient.getPluginConfiguration(id)).Enabled);
+   }catch{state.textContent='Enregistrement impossible.';save.disabled=enabled.disabled=false;}
+ };
+})();
+</script>
+</div></body></html>

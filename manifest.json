@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "59b26f27-3d3a-4137-a4f5-e7b9d93fe9bf",
+    "name": "Collection en premier",
+    "description": "Les autres films de la collection sont proposés en tête des suggestions, même déjà vus.",
+    "overview": "Suggestions dans l’ordre de la collection Jellyfin.",
+    "owner": "Turiko313",
+    "category": "General",
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "Première version. Priorité aux films des collections du profil dans les suggestions.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/Turiko313/jellyfin-plugin-collection-first/releases/download/v1.0.0/CollectionFirst-1.0.0.zip",
+        "checksum": "581fd935136807b4831b35939e4fd97f",
+        "timestamp": "2026-12-13T22:19:38Z"
+      }
+    ]
+  }
+]

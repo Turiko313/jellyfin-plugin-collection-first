@@ -1,0 +1,18 @@
+{
+  "category": "General",
+  "guid": "59b26f27-3d3a-4137-a4f5-e7b9d93fe9bf",
+  "name": "Collection en premier",
+  "description": "Les autres films de la collection sont proposés en tête des suggestions, même déjà vus.",
+  "overview": "Suggestions dans l’ordre de la collection Jellyfin.",
+  "owner": "Turiko313",
+  "targetAbi": "12.4.0.0",
+  "timestamp": "2026-12-13T22:19:38Z",
+  "version": "1.0.0.0",
+  "status": "Active",
+  "autoUpdate": true,
+  "imagePath": "",
+  "assemblies": [
+    "Jellyfin.Plugin.CollectionFirst.dll"
+  ],
+  "changelog": "Première version. Priorité aux films des collections du profil dans les suggestions."
+}
