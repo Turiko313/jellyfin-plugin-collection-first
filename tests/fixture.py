@@ -90,3 +90,11 @@ assert 'Hidden' not in names(similar(profile))
 assert names(similar(profile))[:len(combined)-1]==[n for n in combined if n!='Hidden']
 assert 'Alpha' not in names(similar(profile))
 assert len(names(similar(profile)))==len(set(names(similar(profile))))
+
+# Exercise repeated lookups after switching to the restricted profile.
+for _ in range(5):
+    suggestions = names(similar(profile))
+    assert 'Hidden' not in suggestions and 'Alpha' not in suggestions
+    assert len(suggestions) == len(set(suggestions))
+    assert suggestions[:len(combined)-1] == [n for n in combined if n != 'Hidden']
+print('Repeated viewer requests preserve visibility and ordering')
